@@ -65,12 +65,10 @@ EvolveAfterBattle_MasterLoop:
 
 	ld b, a
 
-	cp EVOLVE_TRADE
-	jr z, .trade
-
+; Pokemon never evolve from being traded.
 	ld a, [wLinkMode]
 	and a
-	jp nz, .dont_evolve_2
+	jp nz, .skip_entry
 
 	ld a, b
 	cp EVOLVE_ITEM
@@ -78,11 +76,14 @@ EvolveAfterBattle_MasterLoop:
 
 	ld a, [wForceEvolution]
 	and a
-	jp nz, .dont_evolve_2
+	jp nz, .skip_entry
 
 	ld a, b
 	cp EVOLVE_LEVEL
 	jp z, .level
+
+	cp EVOLVE_HOLD
+	jp z, .hold
 
 	cp EVOLVE_HAPPINESS
 	jr z, .happiness
@@ -139,31 +140,6 @@ EvolveAfterBattle_MasterLoop:
 	ld a, [wTimeOfDay]
 	cp NITE_F
 	jp z, .dont_evolve_3
-	jr .proceed
-
-.trade
-	ld a, [wLinkMode]
-	and a
-	jp z, .dont_evolve_2
-
-	call IsMonHoldingEverstone
-	jp z, .dont_evolve_2
-
-	ld a, [hli]
-	ld b, a
-	inc a
-	jr z, .proceed
-
-	ld a, [wLinkMode]
-	cp LINK_TIMECAPSULE
-	jp z, .dont_evolve_3
-
-	ld a, [wTempMonItem]
-	cp b
-	jp nz, .dont_evolve_3
-
-	xor a
-	ld [wTempMonItem], a
 	jr .proceed
 
 .item
@@ -326,6 +302,35 @@ EvolveAfterBattle_MasterLoop:
 .dont_evolve_3
 	inc hl
 	jp .loop
+
+.skip_entry
+; hl points to the entry's first parameter; skip to the next entry.
+; EVOLVE_STAT and EVOLVE_HOLD entries have an extra parameter.
+	ld a, b
+	cp EVOLVE_STAT
+	jp z, .dont_evolve_1
+	cp EVOLVE_HOLD
+	jp z, .dont_evolve_1
+	jp .dont_evolve_2
+
+.hold
+; db EVOLVE_HOLD, level, held item, species
+	ld a, [hli]
+	ld b, a
+	ld a, [wTempMonLevel]
+	cp b
+	jp c, .dont_evolve_2
+
+	ld a, [hli]
+	ld b, a
+	ld a, [wTempMonItem]
+	cp b
+	jp nz, .dont_evolve_3
+
+; the held item is consumed, as with trade evolutions
+	xor a
+	ld [wTempMonItem], a
+	jp .proceed
 
 .UnusedReturnToMap: ; unreferenced
 	pop hl
@@ -620,8 +625,12 @@ GetPreEvolution:
 	ld a, [hli]
 	and a
 	jr z, .no_evolve ; If we jump, this Pokemon does not evolve into wCurPartySpecies.
-	cp EVOLVE_STAT ; This evolution type has the extra parameter of stat comparison.
+; EVOLVE_STAT and EVOLVE_HOLD have an extra parameter.
+	cp EVOLVE_STAT
+	jr z, .extra_param
+	cp EVOLVE_HOLD
 	jr nz, .not_tyrogue
+.extra_param
 	inc hl
 
 .not_tyrogue

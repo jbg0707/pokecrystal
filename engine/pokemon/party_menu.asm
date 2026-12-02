@@ -385,7 +385,7 @@ PlacePartyMonEvoStoneCompatibility:
 	ret
 
 .DetermineCompatibility:
-; BUG: Only the first three evolution entries can have Stone compatibility reported correctly (see docs/bugs_and_glitches.md)
+; Copies enough bytes for Eevee's five evolutions (5 * 3 + 1 = 16).
 	ld de, wStringBuffer1
 	ld a, BANK(EvosAttacksPointers)
 	ld bc, 2
@@ -396,14 +396,21 @@ PlacePartyMonEvoStoneCompatibility:
 	ld l, a
 	ld de, wStringBuffer1
 	ld a, BANK("Evolutions and Attacks")
-	ld bc, 10
+	ld bc, 16
 	call FarCopyBytes
 	ld hl, wStringBuffer1
 .loop2
-; BUG: EVOLVE_STAT can break Stone compatibility reporting (see docs/bugs_and_glitches.md)
 	ld a, [hli]
 	and a
 	jr z, .nope
+; EVOLVE_STAT and EVOLVE_HOLD have an extra parameter.
+	cp EVOLVE_STAT
+	jr z, .extra_param
+	cp EVOLVE_HOLD
+	jr nz, .no_extra_param
+.extra_param
+	inc hl
+.no_extra_param
 	inc hl
 	inc hl
 	cp EVOLVE_ITEM
