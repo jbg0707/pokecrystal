@@ -205,7 +205,7 @@ MoveDescriptions::
 	dw GigaDrainDescription
 	dw EndureDescription
 	dw CharmDescription
-	dw RolloutDescription
+	dw AccelerockDescription
 	dw FalseSwipeDescription
 	dw SwaggerDescription
 	dw MilkDrinkDescription
@@ -1083,9 +1083,9 @@ CharmDescription:
 	db   "Sharply lowers the"
 	next "foe's ATTACK.@"
 
-RolloutDescription:
-	db   "Attacks 5 turns"
-	next "with rising power.@"
+AccelerockDescription:
+	db   "Strikes first with"
+	next "a rocky charge.@"
 
 FalseSwipeDescription:
 	db   "Leaves the foe"

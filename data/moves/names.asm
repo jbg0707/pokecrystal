@@ -204,7 +204,7 @@ MoveNames::
 	li "GIGA DRAIN"
 	li "ENDURE"
 	li "CHARM"
-	li "ROLLOUT"
+	li "ACCELEROCK"
 	li "FALSE SWIPE"
 	li "SWAGGER"
 	li "MILK DRINK"

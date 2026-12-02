@@ -210,7 +210,7 @@
 	const GIGA_DRAIN   ; ca
 	const ENDURE       ; cb
 	const CHARM        ; cc
-	const ROLLOUT      ; cd
+	const ACCELEROCK      ; cd
 	const FALSE_SWIPE  ; ce
 	const SWAGGER      ; cf
 	const MILK_DRINK   ; d0

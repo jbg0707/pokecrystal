@@ -27,7 +27,7 @@ MoveGrammar:
 	db PROTECT
 	db SPIKES
 	db ENDURE
-	db ROLLOUT
+	db ACCELEROCK
 	db SWAGGER
 	db SLEEP_TALK
 	db HIDDEN_POWER

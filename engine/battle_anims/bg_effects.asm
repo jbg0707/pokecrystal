@@ -1531,7 +1531,7 @@ Rollout_FillLYOverridesBackup:
 	or a
 	jr nz, .not_rollout
 	ld a, [wFXAnimID]
-	cp ROLLOUT
+	cp ACCELEROCK
 	jr z, .rollout
 .not_rollout
 	pop af

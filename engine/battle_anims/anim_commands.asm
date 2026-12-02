@@ -113,7 +113,7 @@ RunBattleAnimScript:
 	jr nz, .not_rollout
 
 	ld a, [wFXAnimID]
-	cp ROLLOUT
+	cp ACCELEROCK
 	jr nz, .not_rollout
 
 	ld a, BATTLE_BG_EFFECT_ROLLOUT

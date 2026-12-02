@@ -514,7 +514,7 @@ JigglypuffEvosAttacks:
 	db 4, DEFENSE_CURL
 	db 9, POUND
 	db 14, DISABLE
-	db 19, ROLLOUT
+	db 19, ACCELEROCK
 	db 24, DOUBLESLAP
 	db 29, REST
 	db 34, BODY_SLAM
@@ -986,7 +986,7 @@ GeodudeEvosAttacks:
 	db 16, MAGNITUDE
 	db 21, SELFDESTRUCT
 	db 26, HARDEN
-	db 31, ROLLOUT
+	db 31, ACCELEROCK
 	db 36, EARTHQUAKE
 	db 41, EXPLOSION
 	db 0 ; no more level-up moves
@@ -1002,7 +1002,7 @@ GravelerEvosAttacks:
 	db 16, MAGNITUDE
 	db 21, SELFDESTRUCT
 	db 27, HARDEN
-	db 34, ROLLOUT
+	db 34, ACCELEROCK
 	db 41, EARTHQUAKE
 	db 48, EXPLOSION
 	db 0 ; no more level-up moves
@@ -1018,7 +1018,7 @@ GolemEvosAttacks:
 	db 16, MAGNITUDE
 	db 21, SELFDESTRUCT
 	db 27, HARDEN
-	db 34, ROLLOUT
+	db 34, ACCELEROCK
 	db 41, EARTHQUAKE
 	db 48, EXPLOSION
 	db 0 ; no more level-up moves
@@ -1353,7 +1353,7 @@ VoltorbEvosAttacks:
 	db 9, SCREECH
 	db 17, SONICBOOM
 	db 23, SELFDESTRUCT
-	db 29, ROLLOUT
+	db 29, ACCELEROCK
 	db 33, LIGHT_SCREEN
 	db 37, SWIFT
 	db 39, EXPLOSION
@@ -1369,7 +1369,7 @@ ElectrodeEvosAttacks:
 	db 9, SCREECH
 	db 17, SONICBOOM
 	db 23, SELFDESTRUCT
-	db 29, ROLLOUT
+	db 29, ACCELEROCK
 	db 34, LIGHT_SCREEN
 	db 40, SWIFT
 	db 44, EXPLOSION
@@ -1942,7 +1942,7 @@ SnorlaxEvosAttacks:
 	db 36, SNORE
 	db 36, REST
 	db 43, BODY_SLAM
-	db 50, ROLLOUT
+	db 50, ACCELEROCK
 	db 57, HYPER_BEAM
 	db 0 ; no more level-up moves
 
@@ -2477,7 +2477,7 @@ MarillEvosAttacks:
 	db 3, DEFENSE_CURL
 	db 6, TAIL_WHIP
 	db 10, WATER_GUN
-	db 15, ROLLOUT
+	db 15, ACCELEROCK
 	db 21, BUBBLEBEAM
 	db 28, DOUBLE_EDGE
 	db 36, RAIN_DANCE
@@ -2492,7 +2492,7 @@ AzumarillEvosAttacks:
 	db 3, DEFENSE_CURL
 	db 6, TAIL_WHIP
 	db 10, WATER_GUN
-	db 15, ROLLOUT
+	db 15, ACCELEROCK
 	db 25, BUBBLEBEAM
 	db 36, DOUBLE_EDGE
 	db 48, RAIN_DANCE
@@ -3082,7 +3082,7 @@ PhanpyEvosAttacks:
 	db 9, DEFENSE_CURL
 	db 17, FLAIL
 	db 25, TAKE_DOWN
-	db 33, ROLLOUT
+	db 33, ACCELEROCK
 	db 41, ENDURE
 	db 49, DOUBLE_EDGE
 	db 0 ; no more level-up moves
@@ -3094,7 +3094,7 @@ DonphanEvosAttacks:
 	db 9, DEFENSE_CURL
 	db 17, FLAIL
 	db 25, FURY_ATTACK
-	db 33, ROLLOUT
+	db 33, ACCELEROCK
 	db 41, RAPID_SPIN
 	db 49, EARTHQUAKE
 	db 0 ; no more level-up moves
@@ -3209,7 +3209,7 @@ MiltankEvosAttacks:
 	db 13, STOMP
 	db 19, MILK_DRINK
 	db 26, BIDE
-	db 34, ROLLOUT
+	db 34, ACCELEROCK
 	db 43, BODY_SLAM
 	db 53, HEAL_BELL
 	db 0 ; no more level-up moves
