@@ -2077,3 +2077,10 @@ DefenseCurl:
 	statupmessage
 	statupfailtext
 	endmove
+
+StandStrong:
+	checkobedience
+	usedmovetext
+	doturn
+	standstrong
+	endmove

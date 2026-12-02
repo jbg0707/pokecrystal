@@ -82,7 +82,7 @@ MoveGrammar:
 	db SCREECH
 	db METRONOME
 	db LICK
-	db CLAMP
+	db STAND_STRONG
 	db CONSTRICT
 	db POISON_GAS
 	db BUBBLE

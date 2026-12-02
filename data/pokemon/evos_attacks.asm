@@ -906,6 +906,7 @@ MachampEvosAttacks:
 	db 43, CROSS_CHOP
 	db 52, SCARY_FACE
 	db 61, SUBMISSION
+	db 71, STAND_STRONG ; post-game only (level cap is 70 until the Champion)
 	db 0 ; no more level-up moves
 
 BellsproutEvosAttacks:

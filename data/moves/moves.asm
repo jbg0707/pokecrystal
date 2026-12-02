@@ -26,7 +26,7 @@ Moves:
 	move THUNDERPUNCH, EFFECT_PARALYZE_HIT,       75, ELECTRIC,     100, 15,  10, MOVE_CATEGORY_PHYS
 	move SCRATCH,      EFFECT_NORMAL_HIT,         40, NORMAL,       100, 35,   0, MOVE_CATEGORY_PHYS
 	move VICEGRIP,     EFFECT_NORMAL_HIT,         55, NORMAL,       100, 30,   0, MOVE_CATEGORY_PHYS
-	move GUILLOTINE,   EFFECT_OHKO,                0, NORMAL,        30,  5,   0, MOVE_CATEGORY_PHYS
+	move GUILLOTINE,   EFFECT_OHKO,                0, NORMAL,       100,  5,   0, MOVE_CATEGORY_PHYS
 	move RAZOR_WIND,   EFFECT_RAZOR_WIND,         80, NORMAL,        75, 10,   0, MOVE_CATEGORY_SPEC
 	move SWORDS_DANCE, EFFECT_ATTACK_UP_2,         0, NORMAL,       100, 30,   0, MOVE_CATEGORY_NONE
 	move CUT,          EFFECT_NORMAL_HIT,         50, BUG,           95, 30,   0, MOVE_CATEGORY_PHYS
@@ -46,7 +46,7 @@ Moves:
 	move HEADBUTT,     EFFECT_FLINCH_HIT,         70, NORMAL,       100, 15,  30, MOVE_CATEGORY_PHYS
 	move HORN_ATTACK,  EFFECT_NORMAL_HIT,         65, NORMAL,       100, 25,   0, MOVE_CATEGORY_PHYS
 	move FURY_ATTACK,  EFFECT_MULTI_HIT,          15, NORMAL,        85, 20,   0, MOVE_CATEGORY_PHYS
-	move HORN_DRILL,   EFFECT_OHKO,                1, NORMAL,        30,  5,   0, MOVE_CATEGORY_PHYS
+	move HORN_DRILL,   EFFECT_OHKO,                1, NORMAL,       100,  5,   0, MOVE_CATEGORY_PHYS
 	move TACKLE,       EFFECT_NORMAL_HIT,         35, NORMAL,        95, 35,   0, MOVE_CATEGORY_PHYS
 	move BODY_SLAM,    EFFECT_PARALYZE_HIT,       85, NORMAL,       100, 15,  30, MOVE_CATEGORY_PHYS
 	move WRAP,         EFFECT_TRAP_TARGET,        45, POISON,        85, 20,   0, MOVE_CATEGORY_PHYS
@@ -104,7 +104,7 @@ Moves:
 	move THUNDER,      EFFECT_THUNDER,           120, ELECTRIC,      70, 10,  30, MOVE_CATEGORY_SPEC
 	move ROCK_THROW,   EFFECT_NORMAL_HIT,         50, ROCK,          90, 15,   0, MOVE_CATEGORY_PHYS
 	move EARTHQUAKE,   EFFECT_EARTHQUAKE,        100, GROUND,       100, 10,   0, MOVE_CATEGORY_PHYS
-	move FISSURE,      EFFECT_OHKO,                1, GROUND,        30,  5,   0, MOVE_CATEGORY_PHYS
+	move FISSURE,      EFFECT_OHKO,                1, GROUND,       100,  5,   0, MOVE_CATEGORY_PHYS
 	move DIG,          EFFECT_FLY,                60, GROUND,       100, 10,   0, MOVE_CATEGORY_PHYS
 	move TOXIC,        EFFECT_TOXIC,               0, POISON,        85, 10,   0, MOVE_CATEGORY_NONE
 	move CONFUSION,    EFFECT_CONFUSE_HIT,        50, PSYCHIC_TYPE, 100, 25,  10, MOVE_CATEGORY_SPEC
@@ -142,9 +142,7 @@ Moves:
 	move BONE_CLUB,    EFFECT_FLINCH_HIT,         65, GROUND,        85, 20,  10, MOVE_CATEGORY_PHYS
 	move FIRE_BLAST,   EFFECT_BURN_HIT,          120, FIRE,          85,  5,  10, MOVE_CATEGORY_SPEC
 	move WATERFALL,    EFFECT_NORMAL_HIT,         80, WATER,        100, 15,   0, MOVE_CATEGORY_PHYS
-	; CLAMP is removed from the game (no learnsets, excluded from Metronome);
-	; its slot is reserved for a future move.
-	move CLAMP,        EFFECT_TRAP_TARGET,        35, WATER,         75, 10,   0, MOVE_CATEGORY_PHYS
+	move STAND_STRONG, EFFECT_STAND_STRONG,        0, FIGHTING,     100,  5,   0, MOVE_CATEGORY_NONE ; replaces CLAMP
 	move SWIFT,        EFFECT_ALWAYS_HIT,         60, NORMAL,       100, 20,   0, MOVE_CATEGORY_SPEC
 	move SKULL_BASH,   EFFECT_SKULL_BASH,        100, NORMAL,       100, 15,   0, MOVE_CATEGORY_PHYS
 	move SPIKE_CANNON, EFFECT_MULTI_HIT,          20, NORMAL,       100, 15,   0, MOVE_CATEGORY_PHYS

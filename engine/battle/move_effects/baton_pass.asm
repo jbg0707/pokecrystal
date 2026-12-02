@@ -1,4 +1,8 @@
 BattleCommand_BatonPass:
+; Baton Pass can't escape (or pass on) a Stand Strong lock.
+	call CheckStandStrongActive
+	jp nz, FailedBatonPass
+
 	ldh a, [hBattleTurn]
 	and a
 	jp nz, .Enemy

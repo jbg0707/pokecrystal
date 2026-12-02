@@ -14,5 +14,5 @@ MetronomeExcepts:
 	db DESTINY_BOND
 	db SLEEP_TALK
 	db THIEF
-	db CLAMP ; removed from the game
+	db STAND_STRONG ; Bruno's Machamp's signature move
 	db -1

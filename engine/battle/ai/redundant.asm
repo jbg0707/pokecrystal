@@ -38,6 +38,7 @@ AI_Redundant:
 	dbw EFFECT_SAFEGUARD,    .Safeguard
 	dbw EFFECT_RAIN_DANCE,   .RainDance
 	dbw EFFECT_SUNNY_DAY,    .SunnyDay
+	dbw EFFECT_STAND_STRONG, .StandStrong
 	dbw EFFECT_TELEPORT,     .Teleport
 	dbw EFFECT_MORNING_SUN,  .MorningSun
 	dbw EFFECT_SYNTHESIS,    .Synthesis
@@ -164,6 +165,11 @@ AI_Redundant:
 	cp WEATHER_SUN
 	jr z, .Redundant
 	jr .NotRedundant
+
+.StandStrong:
+	ld a, [wEnemySubStatus2]
+	bit SUBSTATUS_STAND_STRONG, a
+	ret
 
 .DreamEater:
 	ld a, [wBattleMonStatus]

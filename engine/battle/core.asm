@@ -3624,6 +3624,11 @@ endr
 	ld [wEnemyTurnsTaken], a
 	ld hl, wPlayerSubStatus5
 	res SUBSTATUS_CANT_RUN, [hl]
+; A Stand Strong lock also traps the replacement Pokemon.
+	ld a, [wPlayerSubStatus2]
+	bit SUBSTATUS_STAND_STRONG, a
+	ret z
+	set SUBSTATUS_CANT_RUN, [hl]
 	ret
 
 ResetEnemyStatLevels:
@@ -4111,6 +4116,11 @@ endr
 	ld [wPlayerTurnsTaken], a
 	ld hl, wEnemySubStatus5
 	res SUBSTATUS_CANT_RUN, [hl]
+; A Stand Strong lock also traps the replacement Pokemon.
+	ld a, [wEnemySubStatus2]
+	bit SUBSTATUS_STAND_STRONG, a
+	ret z
+	set SUBSTATUS_CANT_RUN, [hl]
 	ret
 
 BreakAttraction:

@@ -956,6 +956,14 @@ CantEscapeNowText:
 	line "can't escape now!"
 	prompt
 
+StandStrongText:
+	text "<USER>"
+	line "stands strong!"
+
+	para "Neither side can"
+	line "back down now!"
+	prompt
+
 StartedNightmareText:
 	text "<TARGET>"
 	line "started to have a"

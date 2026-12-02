@@ -1565,6 +1565,9 @@ BattleCommand_CheckHit:
 	call .XAccuracy
 	ret nz
 
+	call .StandStrong
+	ret nz
+
 	; Perfect-accuracy moves
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
@@ -1754,6 +1757,10 @@ BattleCommand_CheckHit:
 	call GetBattleVar
 	bit SUBSTATUS_X_ACCURACY, a
 	ret
+
+.StandStrong:
+; While Stand Strong is active, moves can't miss (like No Guard).
+	jp CheckStandStrongActive
 
 .StatModifiers:
 	ldh a, [hBattleTurn]
@@ -2209,9 +2216,16 @@ GetFailureResultText:
 	ld hl, AttackMissedText
 	ld de, AttackMissed2Text
 	ld a, [wCriticalHit]
+	cp OHKO_ROLL_FAILED
+	jr z, .ohko_roll_failed
 	cp -1
 	jr nz, .got_text
 	ld hl, UnaffectedText
+	jr .got_text
+
+.ohko_roll_failed
+	ld hl, ButItFailedText
+	ld de, ItFailedText
 .got_text
 	call FailText_CheckOpponentProtect
 	xor a
@@ -4955,6 +4969,9 @@ SetBattleDraw:
 	ret
 
 BattleCommand_ForceSwitch:
+; Roar and Whirlwind can't break a Stand Strong lock.
+	call CheckStandStrongActive
+	jp nz, .fail
 	ld a, [wBattleType]
 	cp BATTLETYPE_FORCESHINY
 	jp z, .fail
@@ -5418,40 +5435,62 @@ BattleCommand_HeldFlinch:
 	ret
 
 BattleCommand_OHKO:
+; The move first has to connect using its normal accuracy check (so Stand
+; Strong guarantees it lands). The knockout is then a separate roll:
+; 30% + 2% per level the user is above the target.
+; A target of a higher level than the user is unaffected.
 	call ResetDamage
 	ld a, [wTypeModifier]
 	and EFFECTIVENESS_MASK
 	jr z, .no_effect
 	ld hl, wEnemyMonLevel
 	ld de, wBattleMonLevel
-	ld bc, wPlayerMoveStruct + MOVE_ACC
 	ldh a, [hBattleTurn]
 	and a
-	jr z, .got_move_accuracy
+	jr z, .got_levels
 	push hl
 	ld h, d
 	ld l, e
 	pop de
-	ld bc, wEnemyMoveStruct + MOVE_ACC
-.got_move_accuracy
+.got_levels
 	ld a, [de]
 	sub [hl]
 	jr c, .no_effect
 	add a
-	ld e, a
-	ld a, [bc]
-	add e
-	jr nc, .finish_ohko
+	jr c, .max_ko_chance
+	add OHKO_BASE_KO_CHANCE
+	jr nc, .got_ko_chance
+.max_ko_chance
 	ld a, $ff
-.finish_ohko
-	ld [bc], a
+.got_ko_chance
+	push af
 	call BattleCommand_CheckHit
+	pop bc ; b = KO chance
+	ld a, [wAttackMissed]
+	and a
+	ret nz
+
+	ld a, b
+	cp $ff
+	jr z, .knockout
+	call BattleRandom
+	cp b
+	jr nc, .ko_failed
+
+.knockout
 	ld hl, wCurDamage
 	ld a, $ff
 	ld [hli], a
 	ld [hl], a
 	ld a, $2
 	ld [wCriticalHit], a
+	ret
+
+.ko_failed
+	ld a, OHKO_ROLL_FAILED
+	ld [wCriticalHit], a
+	ld a, $1
+	ld [wAttackMissed], a
 	ret
 
 .no_effect
@@ -5662,7 +5701,6 @@ BattleCommand_TrapTarget:
 	dbw BIND,      UsedBindText      ; 'used BIND on'
 	dbw WRAP,      WrappedByText     ; 'was WRAPPED by'
 	dbw FIRE_SPIN, FireSpinTrapText  ; 'was trapped!'
-	dbw CLAMP,     ClampedByText     ; 'was CLAMPED by'
 	dbw WHIRLPOOL, WhirlpoolTrapText ; 'was trapped!'
 
 INCLUDE "engine/battle/move_effects/mist.asm"
@@ -6307,6 +6345,36 @@ BattleCommand_ArenaTrap:
 .failed
 	call AnimateFailedMove
 	jp PrintButItFailed
+
+BattleCommand_StandStrong:
+; Until the user leaves the field, the opponent can't switch out
+; and neither active Pokemon's moves can miss.
+	ld a, BATTLE_VARS_SUBSTATUS2
+	call GetBattleVarAddr
+	bit SUBSTATUS_STAND_STRONG, [hl]
+	jr nz, .failed
+	set SUBSTATUS_STAND_STRONG, [hl]
+; Reuse Mean Look's trap, so every existing escape check applies.
+; NewBattleMonStatus/NewEnemyMonStatus re-apply it to replacement opponents.
+	ld a, BATTLE_VARS_SUBSTATUS5
+	call GetBattleVarAddr
+	set SUBSTATUS_CANT_RUN, [hl]
+	call AnimateCurrentMove
+	ld hl, StandStrongText
+	jp StdBattleTextbox
+
+.failed
+	call AnimateFailedMove
+	jp PrintButItFailed
+
+CheckStandStrongActive:
+; Return nz if either active Pokemon has used Stand Strong.
+	ld a, [wPlayerSubStatus2]
+	ld b, a
+	ld a, [wEnemySubStatus2]
+	or b
+	and 1 << SUBSTATUS_STAND_STRONG
+	ret
 
 INCLUDE "engine/battle/move_effects/nightmare.asm"
 

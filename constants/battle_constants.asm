@@ -17,6 +17,10 @@ DEF TREEMON_SLEEP_TURNS EQU 7
 ; default move priority
 DEF BASE_PRIORITY EQU 1
 
+; one-hit KO moves (see BattleCommand_OHKO)
+DEF OHKO_BASE_KO_CHANCE EQU 30 percent ; plus 2% per level above the target
+DEF OHKO_ROLL_FAILED    EQU $fe ; wCriticalHit value: hit, but no knockout
+
 ; type effectiveness factors, scaled by 10
 DEF SUPER_EFFECTIVE    EQU 20
 DEF MORE_EFFECTIVE     EQU 15
@@ -189,6 +193,7 @@ DEF ALL_STATUS EQU (1 << PSN) | (1 << BRN) | (1 << FRZ) | (1 << PAR) | SLP_MASK
 ; wPlayerSubStatus2 or wEnemySubStatus2 bit flags
 	const_def
 	const SUBSTATUS_CURLED
+	const SUBSTATUS_STAND_STRONG ; no switching, no misses until this Pokemon leaves
 
 ; wPlayerSubStatus3 or wEnemySubStatus3 bit flags
 	const_def

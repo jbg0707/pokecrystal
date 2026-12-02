@@ -128,7 +128,7 @@ MoveDescriptions::
 	dw BoneClubDescription
 	dw FireBlastDescription
 	dw WaterfallDescription
-	dw ClampDescription
+	dw StandStrongDescription
 	dw SwiftDescription
 	dw SkullBashDescription
 	dw SpikeCannonDescription
@@ -775,9 +775,9 @@ WaterfallDescription:
 	db   "An aquatic charge"
 	next "attack.@"
 
-ClampDescription:
-	db   "Traps the foe for"
-	next "2-5 turns.@"
+StandStrongDescription:
+	db   "No switching, no"
+	next "misses. Goes last.@"
 
 SwiftDescription:
 	db   "An attack that"

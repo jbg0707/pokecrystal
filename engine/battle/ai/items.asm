@@ -16,6 +16,11 @@ AI_SwitchOrTryItem:
 	bit SUBSTATUS_CANT_RUN, a
 	jr nz, DontSwitch
 
+; A Pokemon that used Stand Strong doesn't back down.
+	ld a, [wEnemySubStatus2]
+	bit SUBSTATUS_STAND_STRONG, a
+	jp nz, DontSwitch
+
 	ld a, [wEnemyWrapCount]
 	and a
 	jr nz, DontSwitch
