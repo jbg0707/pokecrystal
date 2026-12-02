@@ -176,12 +176,12 @@
 	const GORGEOUS_BOX ; a8
 	const SUN_STONE    ; a9
 	const POLKADOT_BOW ; aa
-	const ITEM_AB      ; ab
+	const SUN_SHARD    ; ab (was ITEM_AB)
 	const UP_GRADE     ; ac
 	const BERRY        ; ad
 	const GOLD_BERRY   ; ae
 	const SQUIRTBOTTLE ; af
-	const ITEM_B0      ; b0
+	const OLD_FLAME    ; b0 (was ITEM_B0)
 	const PARK_BALL    ; b1
 	const RAINBOW_WING ; b2
 	const BOND_CHARM   ; b3 (was ITEM_B3)

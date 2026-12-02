@@ -1259,6 +1259,12 @@ BattleCommand_Stab:
 	pop bc
 	pop de
 
+	push de
+	push bc
+	call OldFlameBoost
+	pop bc
+	pop de
+
 	ld a, [wCurType]
 	cp b
 	jr z, .stab
@@ -6383,6 +6389,59 @@ BattleCommand_StandStrong:
 .failed
 	call AnimateFailedMove
 	jp PrintButItFailed
+
+OldFlameBoost:
+; Old Flame (like Blaze): Fire moves do 1.5x damage while the user's HP
+; is at or below 1/3 of its max HP.
+	ld a, [wCurType]
+	cp FIRE
+	ret nz
+	call GetUserItem
+	ld a, b
+	cp HELD_OLD_FLAME
+	ret nz
+
+	ld hl, wBattleMonHP
+	ld de, wBattleMonMaxHP
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_hp
+	ld hl, wEnemyMonHP
+	ld de, wEnemyMonMaxHP
+.got_hp
+; hl = 3 * HP
+	ld a, [hli]
+	ld b, a
+	ld c, [hl]
+	ld h, b
+	ld l, c
+	add hl, hl
+	add hl, bc
+; Boost only if 3 * HP <= max HP.
+	ld a, [de]
+	inc de
+	cp h
+	ret c
+	jr nz, .boost
+	ld a, [de]
+	cp l
+	ret c
+
+.boost
+	ld hl, wCurDamage + 1
+	ld a, [hld]
+	ld h, [hl]
+	ld l, a
+	ld b, h
+	ld c, l
+	srl b
+	rr c
+	add hl, bc
+	ld a, h
+	ld [wCurDamage], a
+	ld a, l
+	ld [wCurDamage + 1], a
+	ret
 
 CheckStandStrongActive:
 ; Return nz if either active Pokemon has used Stand Strong.

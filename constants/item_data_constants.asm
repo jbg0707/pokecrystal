@@ -146,3 +146,5 @@ DEF MAIL_STRUCT_LENGTH_JP EQU $2a ; mailmsg_jp struct
 	const_next 80
 	const HELD_SOUL_GEM   ; STAB is 2x instead of 1.5x
 	const HELD_BOND_CHARM ; every move gets STAB
+	const HELD_OLD_FLAME  ; Fire moves 1.5x at 1/3 HP or less (Blaze)
+	const HELD_SUN_SHARD  ; one-time +1 Speed in sunlight, then consumed

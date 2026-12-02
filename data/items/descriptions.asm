@@ -171,12 +171,12 @@ ItemDescriptions:
 	dw GorgeousBoxDesc
 	dw SunStoneDesc
 	dw PolkadotBowDesc
-	dw TeruSama22Desc
+	dw SunShardDesc
 	dw UpGradeDesc
 	dw BerryDesc
 	dw GoldBerryDesc
 	dw SquirtBottleDesc
-	dw TeruSama23Desc
+	dw OldFlameDesc
 	dw ParkBallDesc
 	dw RainbowWingDesc
 	dw BondCharmDesc
@@ -830,6 +830,14 @@ SoulGemDesc:
 BondCharmDesc:
 	db   "Every move gets"
 	next "type boost. (HOLD)@"
+
+OldFlameDesc:
+	db   "Powers fire moves"
+	next "at low HP. (HOLD)@"
+
+SunShardDesc:
+	db   "Ups SPEED once in"
+	next "sunlight. (HOLD)@"
 
 TeruSama15Desc:
 	db   "?@"

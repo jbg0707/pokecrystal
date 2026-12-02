@@ -4494,7 +4494,8 @@ UseConfusionHealingItem:
 	ret
 
 HandleStatBoostingHeldItems:
-; The effects handled here are not used in-game.
+; Consumable held items that raise a stat by one stage between turns.
+; Only Sun Shard uses this in-game (the other HELD_*_UP effects are unused).
 	ldh a, [hSerialConnectionStatus]
 	cp USING_EXTERNAL_CLOCK
 	jr z, .player_1
@@ -4522,6 +4523,15 @@ HandleStatBoostingHeldItems:
 	ld a, [bc]
 	ld b, a
 	callfar GetItemHeldEffect
+; Sun Shard raises Speed like HELD_SPEED_UP, but only in sunlight.
+	ld a, b
+	cp HELD_SUN_SHARD
+	jr nz, .not_sun_shard
+	ld a, [wBattleWeather]
+	cp WEATHER_SUN
+	jr nz, .finish
+	ld b, HELD_SPEED_UP
+.not_sun_shard
 	ld hl, HeldStatUpItems
 .loop
 	ld a, [hli]
