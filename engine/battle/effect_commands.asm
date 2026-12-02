@@ -1416,6 +1416,21 @@ BattleCommand_Stab:
 	and STAB_DAMAGE
 	or b
 	ld [wTypeModifier], a
+
+; Tinted Lens: resisted hits (but not immunities) do double damage.
+	ld a, b
+	and a
+	ret z
+	cp EFFECTIVE
+	ret nc
+	call GetUserItem
+	ld a, b
+	cp HELD_TINTED_LENS
+	ret nz
+	ld hl, wCurDamage + 1
+	sla [hl]
+	dec hl
+	rl [hl]
 	ret
 
 BattleCheckTypeMatchup:

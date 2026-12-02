@@ -155,7 +155,7 @@ ItemDescriptions:
 	dw BerserkGeneDesc
 	dw TeruSama18Desc
 	dw TeruSama19Desc
-	dw TeruSama20Desc
+	dw TintedLensDesc
 	dw SacredAshDesc
 	dw HeavyBallDesc
 	dw FlowerMailDesc
@@ -842,6 +842,10 @@ SunShardDesc:
 GutsTokenDesc:
 	db   "Status problems"
 	next "boost power.(HOLD)@"
+
+TintedLensDesc:
+	db   "Resisted moves do"
+	next "2x damage. (HOLD)@"
 
 TeruSama15Desc:
 	db   "?@"
