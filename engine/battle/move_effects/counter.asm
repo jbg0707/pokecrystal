@@ -30,9 +30,9 @@ BattleCommand_Counter:
 	and a
 	ret z
 
-	ld a, [wStringBuffer1 + MOVE_TYPE]
-	cp SPECIAL
-	ret nc
+	ld a, [wStringBuffer1 + MOVE_CATEGORY]
+	cp MOVE_CATEGORY_PHYS
+	ret nz
 
 ; BUG: Counter and Mirror Coat still work if the opponent uses an item (see docs/bugs_and_glitches.md)
 	ld hl, wCurDamage
