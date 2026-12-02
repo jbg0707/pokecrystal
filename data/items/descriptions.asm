@@ -179,7 +179,7 @@ ItemDescriptions:
 	dw TeruSama23Desc
 	dw ParkBallDesc
 	dw RainbowWingDesc
-	dw TeruSama24Desc
+	dw BondCharmDesc
 	dw BrickPieceDesc
 	dw SurfMailDesc
 	dw LiteBlueMailDesc
@@ -826,6 +826,10 @@ LeftoversDesc:
 SoulGemDesc:
 	db   "Same-type moves do"
 	next "2x damage. (HOLD)@"
+
+BondCharmDesc:
+	db   "Every move gets"
+	next "type boost. (HOLD)@"
 
 TeruSama15Desc:
 	db   "?@"

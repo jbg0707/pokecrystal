@@ -1265,6 +1265,14 @@ BattleCommand_Stab:
 	cp c
 	jr z, .stab
 
+; Bond Charm gives the normal STAB boost to moves of any type.
+	push de
+	call GetUserItem
+	pop de
+	ld a, b
+	cp HELD_BOND_CHARM
+	jr z, .stab
+
 	jr .SkipStab
 
 .stab

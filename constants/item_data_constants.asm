@@ -144,4 +144,5 @@ DEF MAIL_STRUCT_LENGTH_JP EQU $2a ; mailmsg_jp struct
 
 ; Generation 1.5 custom held items
 	const_next 80
-	const HELD_SOUL_GEM ; STAB is 2x instead of 1.5x
+	const HELD_SOUL_GEM   ; STAB is 2x instead of 1.5x
+	const HELD_BOND_CHARM ; every move gets STAB
