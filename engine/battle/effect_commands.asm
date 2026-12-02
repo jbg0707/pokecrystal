@@ -1268,6 +1268,12 @@ BattleCommand_Stab:
 	jr .SkipStab
 
 .stab
+; Soul Gem raises STAB from 1.5x to 2x.
+	push de
+	call GetUserItem
+	ld a, b
+	cp HELD_SOUL_GEM
+
 	ld hl, wCurDamage + 1
 	ld a, [hld]
 	ld h, [hl]
@@ -1275,9 +1281,12 @@ BattleCommand_Stab:
 
 	ld b, h
 	ld c, l
+	jr z, .soul_gem ; add all of the damage again instead of half
 	srl b
 	rr c
+.soul_gem
 	add hl, bc
+	pop de
 
 	ld a, h
 	ld [wCurDamage], a

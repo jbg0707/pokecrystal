@@ -190,7 +190,7 @@ ItemDescriptions:
 	dw BlueSkyMailDesc
 	dw MusicMailDesc
 	dw MirageMailDesc
-	dw TeruSama25Desc
+	dw SoulGemDesc
 	assert_table_length NUM_ITEMS
 	dw TeruSama26Desc
 	dw TeruSama26Desc
@@ -822,6 +822,10 @@ TeruSama14Desc:
 LeftoversDesc:
 	db   "Restores HP during"
 	next "battle. (HOLD)@"
+
+SoulGemDesc:
+	db   "Same-type moves do"
+	next "2x damage. (HOLD)@"
 
 TeruSama15Desc:
 	db   "?@"

@@ -141,3 +141,7 @@ DEF MAIL_STRUCT_LENGTH_JP EQU $2a ; mailmsg_jp struct
 	const HELD_BRIGHTPOWDER
 	const_skip
 	const HELD_FOCUS_BAND
+
+; Generation 1.5 custom held items
+	const_next 80
+	const HELD_SOUL_GEM ; STAB is 2x instead of 1.5x
