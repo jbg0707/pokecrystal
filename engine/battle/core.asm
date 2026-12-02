@@ -7063,6 +7063,24 @@ GiveExperiencePoints:
 	inc de
 	dec c
 	jr nz, .stat_exp_loop
+
+; Pokemon at or above the level cap gain no experience.
+	pop bc
+	push bc
+	farcall GetLevelCap
+	ld a, c
+	pop bc
+	push bc
+	ld hl, MON_LEVEL
+	add hl, bc
+	cp [hl]
+	jr z, .at_level_cap
+	jr nc, .below_level_cap
+.at_level_cap
+	pop bc
+	jp .next_mon
+
+.below_level_cap
 	xor a
 	ldh [hMultiplicand + 0], a
 	ldh [hMultiplicand + 1], a
@@ -7152,7 +7170,9 @@ GiveExperiencePoints:
 	ld [wCurSpecies], a
 	call GetBaseData
 	push bc
-	ld d, MAX_LEVEL
+; Experience can't go past the amount needed for the level cap.
+	farcall GetLevelCap
+	ld d, c
 	callfar CalcExpAtLevel
 	pop bc
 	ld hl, MON_EXP + 2
@@ -7473,7 +7493,9 @@ AnimateExpBar:
 	ld [hl], a
 
 .NoOverflow:
-	ld d, MAX_LEVEL
+; The exp bar stops at the level cap.
+	farcall GetLevelCap
+	ld d, c
 	callfar CalcExpAtLevel
 	ldh a, [hProduct + 1]
 	ld b, a

@@ -1285,8 +1285,12 @@ RareCandyEffect:
 	ld a, MON_LEVEL
 	call GetPartyParamLocation
 
+; Rare Candy can't raise a Pokemon to or past the level cap.
+	push hl
+	farcall GetLevelCap
+	pop hl
 	ld a, [hl]
-	cp MAX_LEVEL
+	cp c
 	jp nc, NoEffectMessage
 
 	inc a
