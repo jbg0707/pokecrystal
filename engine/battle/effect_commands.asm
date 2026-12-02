@@ -5629,17 +5629,19 @@ BattleCommand_TrapTarget:
 	call GetBattleVar
 	bit SUBSTATUS_SUBSTITUTE, a
 	ret nz
-	call BattleRandom
-	; trapped for 2-5 turns
-	and %11
-	inc a
-	inc a
-	inc a
-	ld [hl], a
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	ld [de], a
 	ld b, a
+; Fixed trap durations: Wrap 3 turns, all others 4 turns.
+; The counter is one higher because the turn it reaches 0 releases the
+; target instead of damaging it.
+	cp WRAP
+	ld a, 3 + 1
+	jr z, .got_duration
+	ld a, 4 + 1
+.got_duration
+	ld [hl], a
 	ld hl, .Traps
 
 .find_trap_text

@@ -14,4 +14,5 @@ MetronomeExcepts:
 	db DESTINY_BOND
 	db SLEEP_TALK
 	db THIEF
+	db CLAMP ; removed from the game
 	db -1

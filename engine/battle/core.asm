@@ -1242,6 +1242,7 @@ HandleWrap:
 	ld a, [de]
 	ld [wNamedObjectIndex], a
 	ld [wFXAnimID], a
+	push af ; trapping move
 	call GetMoveName
 	dec [hl]
 	jr z, .release_from_bounds
@@ -1259,12 +1260,21 @@ HandleWrap:
 	call SwitchTurnCore
 
 .skip_anim
+; Wrap deals 1/8 max HP per turn; other trapping moves deal 1/16.
+	pop af
+	cp WRAP
+	jr z, .eighth
 	call GetSixteenthMaxHP
+	jr .got_damage
+.eighth
+	call GetEighthMaxHP
+.got_damage
 	call SubtractHPFromUser
 	ld hl, BattleText_UsersHurtByStringBuffer1
 	jr .print_text
 
 .release_from_bounds
+	pop af
 	ld hl, BattleText_UserWasReleasedFromStringBuffer1
 
 .print_text
