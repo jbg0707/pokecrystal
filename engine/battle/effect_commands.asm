@@ -2638,6 +2638,7 @@ PlayerAttackDamage:
 	call ThickClubBoost
 
 .done
+	call GutsTokenBoost
 	call TruncateHL_BC
 
 	ld a, [wBattleMonLevel]
@@ -2770,6 +2771,36 @@ LightBallBoost:
 	pop bc
 	ret
 
+GutsTokenBoost:
+; Guts Token: while the user has a status condition, its Attack and Special
+; Attack count as one stage higher (1.5x) for damage. hl = attacking stat.
+	push bc
+	push de
+	push hl
+	call GetUserItem
+	ld a, b
+	cp HELD_GUTS_TOKEN
+	jr nz, .no_boost
+	ld a, BATTLE_VARS_STATUS
+	call GetBattleVar
+	and a
+	jr z, .no_boost
+	pop hl
+	ld b, h
+	ld c, l
+	srl b
+	rr c
+	add hl, bc
+	pop de
+	pop bc
+	ret
+
+.no_boost
+	pop hl
+	pop de
+	pop bc
+	ret
+
 SpeciesItemBoost:
 ; Return in hl the stat value at hl.
 
@@ -2879,6 +2910,7 @@ EnemyAttackDamage:
 	call ThickClubBoost
 
 .done
+	call GutsTokenBoost
 	call TruncateHL_BC
 
 	ld a, [wEnemyMonLevel]

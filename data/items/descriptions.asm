@@ -162,7 +162,7 @@ ItemDescriptions:
 	dw LevelBallDesc
 	dw LureBallDesc
 	dw FastBallDesc
-	dw TeruSama21Desc
+	dw GutsTokenDesc
 	dw LightBallDesc
 	dw FriendBallDesc
 	dw MoonBallDesc
@@ -838,6 +838,10 @@ OldFlameDesc:
 SunShardDesc:
 	db   "Ups SPEED once in"
 	next "sunlight. (HOLD)@"
+
+GutsTokenDesc:
+	db   "Status problems"
+	next "boost power.(HOLD)@"
 
 TeruSama15Desc:
 	db   "?@"

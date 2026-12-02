@@ -148,3 +148,4 @@ DEF MAIL_STRUCT_LENGTH_JP EQU $2a ; mailmsg_jp struct
 	const HELD_BOND_CHARM ; every move gets STAB
 	const HELD_OLD_FLAME  ; Fire moves 1.5x at 1/3 HP or less (Blaze)
 	const HELD_SUN_SHARD  ; one-time +1 Speed in sunlight, then consumed
+	const HELD_GUTS_TOKEN ; +1 stage Atk/SpAtk while statused; ignores burn's Atk drop

@@ -6652,11 +6652,18 @@ ApplyPrzEffectOnSpeed:
 	ret
 
 ApplyBrnEffectOnAttack:
+; A Pokemon holding a Guts Token doesn't have its Attack halved by burn.
 	ldh a, [hBattleTurn]
 	and a
 	jr z, .enemy
 	ld a, [wBattleMonStatus]
 	and 1 << BRN
+	ret z
+	ld a, [wBattleMonItem]
+	ld b, a
+	callfar GetItemHeldEffect
+	ld a, b
+	cp HELD_GUTS_TOKEN
 	ret z
 	ld hl, wBattleMonAttack + 1
 	ld a, [hld]
@@ -6676,6 +6683,12 @@ ApplyBrnEffectOnAttack:
 .enemy
 	ld a, [wEnemyMonStatus]
 	and 1 << BRN
+	ret z
+	ld a, [wEnemyMonItem]
+	ld b, a
+	callfar GetItemHeldEffect
+	ld a, b
+	cp HELD_GUTS_TOKEN
 	ret z
 	ld hl, wEnemyMonAttack + 1
 	ld a, [hld]
