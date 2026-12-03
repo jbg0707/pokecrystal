@@ -656,6 +656,11 @@ SECTION "European Mail", ROMX
 INCLUDE "engine/pokemon/european_mail.asm"
 
 
+SECTION "Custom Held Items", ROMX
+
+INCLUDE "engine/battle/custom_items.asm"
+
+
 SECTION "Debug Room", ROMX
 
 if DEF(_DEBUG)

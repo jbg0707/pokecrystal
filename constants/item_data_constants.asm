@@ -152,3 +152,4 @@ DEF MAIL_STRUCT_LENGTH_JP EQU $2a ; mailmsg_jp struct
 	const HELD_TINTED_LENS ; resisted hits do 2x damage
 	const HELD_CURSED_STONE ; 30% to Disable a physical move that hits the holder
 	const HELD_EVIOLITE   ; 1.5x Def/SpDef if the holder can still evolve
+	const HELD_NULL_FIELD ; opposing held items do nothing while the holder is out

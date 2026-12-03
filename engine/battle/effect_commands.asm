@@ -6734,22 +6734,31 @@ GetUserItem:
 	ld hl, wBattleMonItem
 	ldh a, [hBattleTurn]
 	and a
-	jr z, .go
+	jr z, GetActiveMonItem
 	ld hl, wEnemyMonItem
-.go
-	ld b, [hl]
-	jp GetItemHeldEffect
+	jr GetActiveMonItem
 
 GetOpponentItem:
 ; Return the effect of the opponent's item in bc, and its id at hl.
-	ld hl, wEnemyMonItem
+	ld hl, wBattleMonItem
 	ldh a, [hBattleTurn]
 	and a
-	jr z, .go
-	ld hl, wBattleMonItem
-.go
+	jr nz, GetActiveMonItem
+	ld hl, wEnemyMonItem
+	; fallthrough
+
+GetActiveMonItem:
+; hl = wBattleMonItem or wEnemyMonItem. Return the item's effect in bc and its
+; id at hl. If the other side's Null Field suppresses it, it acts like no item.
+	push hl
 	ld b, [hl]
-	jp GetItemHeldEffect
+	ld c, l
+	callfar CheckNullField
+	pop hl
+	dec c
+	jp nz, GetItemHeldEffect
+	ld hl, wNullFieldItem
+	ret
 
 GetItemHeldEffect:
 ; Return the effect of item b in bc.

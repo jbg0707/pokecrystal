@@ -10,6 +10,7 @@ DEF TEST_LOADOUT  EQU TRUE
 DEF TEST_SPAWN    EQU SPAWN_LAKE_OF_RAGE ; see data/maps/spawn_points.asm
 DEF TEST_LANDMARK EQU LANDMARK_LAKE_OF_RAGE
 DEF TEST_MONEY    EQU 100000
+DEF TEST_WILD_ITEM EQU NO_ITEM ; every wild Pokemon holds this (NO_ITEM = normal)
 
 MACRO test_mon
 ; species, level, held item, move 1, move 2, move 3, move 4
@@ -22,17 +23,20 @@ MACRO test_item
 	db \1, \2
 ENDM
 
-; Current test: Eviolite.
-; Pikachu (can evolve) holds it; Raichu (fully evolved) also holds one and
-; should get no boost. Let wild Pokemon in the Lake of Rage grass hit them,
-; note the damage, then take the Eviolite off Pikachu and compare.
-; Hits on the holder should do roughly 2/3 as much damage (physical and special).
+; Current test: Null Field.
+; Every wild Pokemon holds Null Field (TEST_WILD_ITEM), so your items should
+; do nothing in wild battles:
+; - Snorlax's Leftovers should never restore HP after it's hit.
+; - Charizard's Sun Shard should NOT give +1 Speed after Sunny Day.
+; Set TEST_WILD_ITEM to NO_ITEM and rebuild to see both work normally.
 TestParty:
-	test_mon PIKACHU, 20, EVIOLITE, SPLASH, REST, THUNDERBOLT, NO_MOVE
-	test_mon RAICHU,  20, EVIOLITE, SPLASH, REST, THUNDERBOLT, NO_MOVE
+	test_mon SNORLAX,   30, LEFTOVERS, SPLASH, HARDEN, TACKLE, NO_MOVE
+	test_mon CHARIZARD, 30, SUN_SHARD, SUNNY_DAY, SPLASH, FLAMETHROWER, NO_MOVE
 	db -1
 
 TestBagItems:
+	test_item NULL_FIELD,   1
+	test_item LEFTOVERS,    1
 	test_item EVIOLITE,     1
 	test_item CURSED_STONE, 1
 	test_item TINTED_LENS,  1
@@ -59,6 +63,11 @@ TestLoadout_Extra:
 
 ; ------------------------------------------------------------------
 ; Machinery below; shouldn't need editing.
+
+TestLoadout_WildItem:
+; Returns c = the item every wild Pokemon should hold (NO_ITEM = normal rules).
+	ld c, TEST_WILD_ITEM
+	ret
 
 TestLoadout_Enabled:
 ; Returns c = TRUE if the test loadout should replace the intro.

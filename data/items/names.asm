@@ -148,7 +148,7 @@ ItemNames::
 	li "LEFTOVERS"
 	li "TERU-SAMA"
 	li "TERU-SAMA"
-	li "TERU-SAMA"
+	li "NULL FIELD"
 	li "MYSTERYBERRY"
 	li "DRAGON SCALE"
 	li "BERSERK GENE"

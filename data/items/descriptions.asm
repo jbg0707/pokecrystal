@@ -149,7 +149,7 @@ ItemDescriptions:
 	dw LeftoversDesc
 	dw TeruSama15Desc
 	dw TeruSama16Desc
-	dw TeruSama17Desc
+	dw NullFieldDesc
 	dw MysteryBerryDesc
 	dw DragonScaleDesc
 	dw BerserkGeneDesc
@@ -854,6 +854,10 @@ CursedStoneDesc:
 EvioliteDesc:
 	db   "Ups defenses if it"
 	next "can evolve. (HOLD)@"
+
+NullFieldDesc:
+	db   "Foes' held items"
+	next "don't work. (HOLD)@"
 
 TeruSama15Desc:
 	db   "?@"

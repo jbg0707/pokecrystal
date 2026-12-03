@@ -154,7 +154,7 @@
 	const LEFTOVERS    ; 92
 	const ITEM_93      ; 93
 	const ITEM_94      ; 94
-	const ITEM_95      ; 95
+	const NULL_FIELD   ; 95 (was ITEM_95)
 	const MYSTERYBERRY ; 96
 	const DRAGON_SCALE ; 97
 	const BERSERK_GENE ; 98
