@@ -2656,7 +2656,7 @@ PlayerAttackDamage:
 	call ThickClubBoost
 
 .done
-	call GutsTokenBoost
+	call DamageStatItemBoosts
 	call TruncateHL_BC
 
 	ld a, [wBattleMonLevel]
@@ -2789,34 +2789,16 @@ LightBallBoost:
 	pop bc
 	ret
 
-GutsTokenBoost:
-; Guts Token: while the user has a status condition, its Attack and Special
-; Attack count as one stage higher (1.5x) for damage. hl = attacking stat.
-	push bc
+DamageStatItemBoosts:
+; hl = attacking stat, bc = defending stat. Held-item modifiers (Guts Token,
+; Eviolite) live in _DamageStatItemBoosts in Battle Core, since this bank is full.
 	push de
-	push hl
-	call GetUserItem
-	ld a, b
-	cp HELD_GUTS_TOKEN
-	jr nz, .no_boost
-	ld a, BATTLE_VARS_STATUS
-	call GetBattleVar
-	and a
-	jr z, .no_boost
-	pop hl
-	ld b, h
-	ld c, l
-	srl b
-	rr c
-	add hl, bc
+	ld d, h
+	ld e, l
+	callfar _DamageStatItemBoosts
+	ld h, d
+	ld l, e
 	pop de
-	pop bc
-	ret
-
-.no_boost
-	pop hl
-	pop de
-	pop bc
 	ret
 
 SpeciesItemBoost:
@@ -2928,7 +2910,7 @@ EnemyAttackDamage:
 	call ThickClubBoost
 
 .done
-	call GutsTokenBoost
+	call DamageStatItemBoosts
 	call TruncateHL_BC
 
 	ld a, [wEnemyMonLevel]

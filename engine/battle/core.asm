@@ -976,6 +976,82 @@ EnemyTurn_EndOpponentProtectEndureDestinyBond:
 	call CursedStoneCheck
 	jp EndOpponentProtectEndureDestinyBond
 
+_DamageStatItemBoosts:
+; Called from DamageStatItemBoosts (Effect Commands) before the stats are
+; truncated: de = attacking stat, bc = defending stat. Returns both modified.
+	call GutsTokenBoost
+	; fallthrough
+
+EvioliteBoost:
+; Eviolite: bc = the target's Defense or Special Defense for this hit.
+; Multiply it by 1.5 if the target holds Eviolite and can still evolve.
+	push bc
+	callfar GetOpponentItem
+	ld a, b
+	pop bc
+	cp HELD_EVIOLITE
+	ret nz
+
+; the target's real species (ignores Transform)
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wTempEnemyMonSpecies]
+	jr z, .got_species
+	push bc
+	ld a, MON_SPECIES
+	call BattlePartyAttr
+	pop bc
+	ld a, [hl]
+.got_species
+
+; can evolve if its evolution list isn't empty
+	push bc
+	dec a
+	ld c, a
+	ld b, 0
+	ld hl, EvosAttacksPointers
+	add hl, bc
+	add hl, bc
+	ld a, BANK(EvosAttacksPointers)
+	call GetFarWord
+	ld a, BANK("Evolutions and Attacks")
+	call GetFarByte
+	pop bc
+	and a
+	ret z
+
+; bc += bc / 2
+	ld h, b
+	ld l, c
+	srl h
+	rr l
+	add hl, bc
+	ld b, h
+	ld c, l
+	ret
+
+GutsTokenBoost:
+; Guts Token: while the user has a status condition, its Attack and Special
+; Attack count as one stage higher (1.5x) for damage. de = attacking stat.
+	push bc
+	callfar GetUserItem
+	ld a, b
+	pop bc
+	cp HELD_GUTS_TOKEN
+	ret nz
+	ld a, BATTLE_VARS_STATUS
+	call GetBattleVar
+	and a
+	ret z
+	ld h, d
+	ld l, e
+	srl h
+	rr l
+	add hl, de
+	ld d, h
+	ld e, l
+	ret
+
 CursedStoneCheck:
 ; Cursed Stone: if the target holds it and the user's physical move damaged it
 ; this turn (not a Substitute), 30% chance to Disable that move for 1-7 turns,

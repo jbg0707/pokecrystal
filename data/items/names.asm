@@ -152,7 +152,7 @@ ItemNames::
 	li "MYSTERYBERRY"
 	li "DRAGON SCALE"
 	li "BERSERK GENE"
-	li "TERU-SAMA"
+	li "EVIOLITE"
 	li "CURSED STONE"
 	li "TINTED LENS"
 	li "SACRED ASH"

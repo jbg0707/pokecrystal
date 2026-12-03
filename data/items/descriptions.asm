@@ -153,7 +153,7 @@ ItemDescriptions:
 	dw MysteryBerryDesc
 	dw DragonScaleDesc
 	dw BerserkGeneDesc
-	dw TeruSama18Desc
+	dw EvioliteDesc
 	dw CursedStoneDesc
 	dw TintedLensDesc
 	dw SacredAshDesc
@@ -850,6 +850,10 @@ TintedLensDesc:
 CursedStoneDesc:
 	db   "Physical hits may"
 	next "be DISABLED.(HOLD)@"
+
+EvioliteDesc:
+	db   "Ups defenses if it"
+	next "can evolve. (HOLD)@"
 
 TeruSama15Desc:
 	db   "?@"

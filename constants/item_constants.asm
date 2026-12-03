@@ -158,7 +158,7 @@
 	const MYSTERYBERRY ; 96
 	const DRAGON_SCALE ; 97
 	const BERSERK_GENE ; 98
-	const ITEM_99      ; 99
+	const EVIOLITE     ; 99 (was ITEM_99)
 	const CURSED_STONE ; 9a (was ITEM_9A)
 	const TINTED_LENS  ; 9b (was ITEM_9B)
 	const SACRED_ASH   ; 9c

@@ -7,8 +7,8 @@
 ; The normal ROM (pokecrystal.gbc) never includes any of this.
 
 DEF TEST_LOADOUT  EQU TRUE
-DEF TEST_SPAWN    EQU SPAWN_CHERRYGROVE ; see data/maps/spawn_points.asm
-DEF TEST_LANDMARK EQU LANDMARK_CHERRYGROVE_CITY
+DEF TEST_SPAWN    EQU SPAWN_LAKE_OF_RAGE ; see data/maps/spawn_points.asm
+DEF TEST_LANDMARK EQU LANDMARK_LAKE_OF_RAGE
 DEF TEST_MONEY    EQU 100000
 
 MACRO test_mon
@@ -22,16 +22,18 @@ MACRO test_item
 	db \1, \2
 ENDM
 
-; Current test: Cursed Stone.
-; Snorlax holds it and can only stall, so wild Pokemon on Route 30 (north)
-; keep hitting it with Tackle/Scratch. ~30% of physical hits should Disable
-; the attacker's move. Raichu (no item) is there for comparison.
+; Current test: Eviolite.
+; Pikachu (can evolve) holds it; Raichu (fully evolved) also holds one and
+; should get no boost. Let wild Pokemon in the Lake of Rage grass hit them,
+; note the damage, then take the Eviolite off Pikachu and compare.
+; Hits on the holder should do roughly 2/3 as much damage (physical and special).
 TestParty:
-	test_mon SNORLAX, 50, CURSED_STONE, SPLASH, HARDEN, REST, TACKLE
-	test_mon RAICHU,  50, NO_ITEM,      THUNDERBOLT, NO_MOVE, NO_MOVE, NO_MOVE
+	test_mon PIKACHU, 20, EVIOLITE, SPLASH, REST, THUNDERBOLT, NO_MOVE
+	test_mon RAICHU,  20, EVIOLITE, SPLASH, REST, THUNDERBOLT, NO_MOVE
 	db -1
 
 TestBagItems:
+	test_item EVIOLITE,     1
 	test_item CURSED_STONE, 1
 	test_item TINTED_LENS,  1
 	test_item GUTS_TOKEN,   1
