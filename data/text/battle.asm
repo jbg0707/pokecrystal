@@ -845,6 +845,18 @@ WasDisabledText:
 	cont "DISABLED!"
 	prompt
 
+CursedStoneDisabledText:
+	text "<TARGET>'s"
+	line "CURSED STONE"
+	cont "lashed out!"
+
+	para "<USER>'s"
+	line "@"
+	text_ram wStringBuffer1
+	text " was"
+	cont "DISABLED!"
+	prompt
+
 CoinsScatteredText:
 	text "Coins scattered"
 	line "everywhere!"

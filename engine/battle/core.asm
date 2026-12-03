@@ -961,14 +961,126 @@ Battle_PlayerFirst:
 PlayerTurn_EndOpponentProtectEndureDestinyBond:
 	call SetPlayerTurn
 	call EndUserDestinyBond
+	xor a
+	ld [wCursedStoneHit], a
 	callfar DoPlayerTurn
+	call CursedStoneCheck
 	jp EndOpponentProtectEndureDestinyBond
 
 EnemyTurn_EndOpponentProtectEndureDestinyBond:
 	call SetEnemyTurn
 	call EndUserDestinyBond
+	xor a
+	ld [wCursedStoneHit], a
 	callfar DoEnemyTurn
+	call CursedStoneCheck
 	jp EndOpponentProtectEndureDestinyBond
+
+CursedStoneCheck:
+; Cursed Stone: if the target holds it and the user's physical move damaged it
+; this turn (not a Substitute), 30% chance to Disable that move for 1-7 turns,
+; the same way the Disable move does. Works even if the holder fainted.
+	ld a, [wCursedStoneHit]
+	and a
+	ret z
+	xor a
+	ld [wCursedStoneHit], a
+
+	ld a, [wAttackMissed]
+	and a
+	ret nz
+	ld hl, wCurDamage
+	ld a, [hli]
+	or [hl]
+	ret z
+
+	ld a, [wPlayerMoveStructCategory]
+	ld b, a
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_category
+	ld a, [wEnemyMoveStructCategory]
+	ld b, a
+.got_category
+	ld a, b
+	cp MOVE_CATEGORY_PHYS
+	ret nz
+
+	callfar GetOpponentItem
+	ld a, b
+	cp HELD_CURSED_STONE
+	ret nz
+
+; the user must still be standing
+	ld hl, wBattleMonHP
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_hp
+	ld hl, wEnemyMonHP
+.got_hp
+	ld a, [hli]
+	or [hl]
+	ret z
+
+; can't stack with an existing Disable
+	ld de, wPlayerDisableCount
+	ld hl, wBattleMonMoves
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_moves
+	ld de, wEnemyDisableCount
+	ld hl, wEnemyMonMoves
+.got_moves
+	ld a, [de]
+	and a
+	ret nz
+
+	call BattleRandom
+	cp 30 percent
+	ret nc
+
+	ld a, BATTLE_VARS_MOVE
+	call GetBattleVar
+	cp STRUGGLE
+	ret z
+
+; find the move's slot (moves called by Metronome etc. aren't in the moveset)
+	ld b, a
+	ld c, -1
+.find_slot
+	inc c
+	ld a, c
+	cp NUM_MOVES
+	ret z
+	ld a, [hli]
+	cp b
+	jr nz, .find_slot
+
+; disable count: high nybble = slot + 1, low nybble = turns (2-8, ticks before use)
+	push bc
+.random_turns
+	call BattleRandom
+	and 7
+	jr z, .random_turns
+	inc a
+	pop bc
+	inc c
+	swap c
+	add c
+	ld [de], a
+
+	ld hl, wDisabledMove
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_disabled_move_pointer
+	inc hl
+.got_disabled_move_pointer
+	ld a, b
+	ld [hl], a
+	ld [wNamedObjectIndex], a
+	call GetMoveName
+	ld hl, CursedStoneDisabledText
+	jp StdBattleTextbox
 
 EndOpponentProtectEndureDestinyBond:
 	ld a, BATTLE_VARS_SUBSTATUS1_OPP

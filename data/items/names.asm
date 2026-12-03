@@ -153,7 +153,7 @@ ItemNames::
 	li "DRAGON SCALE"
 	li "BERSERK GENE"
 	li "TERU-SAMA"
-	li "TERU-SAMA"
+	li "CURSED STONE"
 	li "TINTED LENS"
 	li "SACRED ASH"
 	li "HEAVY BALL"

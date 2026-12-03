@@ -433,7 +433,7 @@ wBattleScriptBufferAddress:: dw
 
 wTurnEnded:: db
 
-	ds 1
+wCursedStoneHit:: db ; set when a physical move damages the target's real HP
 
 wPlayerStats::
 wPlayerAttack::  dw

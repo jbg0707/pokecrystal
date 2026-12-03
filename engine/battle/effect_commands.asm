@@ -2214,6 +2214,9 @@ BattleCommand_ApplyDamage:
 	bit SUBSTATUS_SUBSTITUTE, a
 	ret nz
 
+	ld a, TRUE ; the target's real HP was hit (see CursedStoneCheck)
+	ld [wCursedStoneHit], a
+
 	ld de, wPlayerDamageTaken + 1
 	ldh a, [hBattleTurn]
 	and a

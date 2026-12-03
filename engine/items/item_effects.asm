@@ -167,7 +167,7 @@ ItemEffects:
 	dw NoEffect            ; DRAGON_SCALE
 	dw NoEffect            ; BERSERK_GENE
 	dw NoEffect            ; ITEM_99
-	dw NoEffect            ; ITEM_9A
+	dw NoEffect            ; CURSED_STONE
 	dw NoEffect            ; TINTED_LENS
 	dw SacredAshEffect     ; SACRED_ASH
 	dw PokeBallEffect      ; HEAVY_BALL

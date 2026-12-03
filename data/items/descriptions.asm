@@ -154,7 +154,7 @@ ItemDescriptions:
 	dw DragonScaleDesc
 	dw BerserkGeneDesc
 	dw TeruSama18Desc
-	dw TeruSama19Desc
+	dw CursedStoneDesc
 	dw TintedLensDesc
 	dw SacredAshDesc
 	dw HeavyBallDesc
@@ -846,6 +846,10 @@ GutsTokenDesc:
 TintedLensDesc:
 	db   "Resisted moves do"
 	next "2x damage. (HOLD)@"
+
+CursedStoneDesc:
+	db   "Physical hits may"
+	next "be DISABLED.(HOLD)@"
 
 TeruSama15Desc:
 	db   "?@"
