@@ -63,6 +63,18 @@ NewGame:
 	ld [wDebugFlags], a
 	call ResetWRAM
 	call NewGame_ClearTilemapEtc
+if DEF(_DEBUG)
+; Debug ROM: skip the intro and load engine/debug/test_loadout.asm instead.
+	farcall TestLoadout_Enabled
+	ld a, c
+	and a
+	jr z, .normal_new_game
+	farcall SpawnPlayer
+	farcall _InitializeStartDay
+	farcall TestLoadout
+	jr .warp
+.normal_new_game
+endc
 	call PlayerProfileSetup
 	call OakSpeech
 	call InitializeWorld
@@ -73,6 +85,7 @@ NewGame:
 	ld a, SPAWN_HOME
 	ld [wDefaultSpawnpoint], a
 
+.warp
 	ld a, MAPSETUP_WARP
 	ldh [hMapEntryMethod], a
 	jp FinishContinueFunction

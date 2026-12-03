@@ -660,6 +660,7 @@ SECTION "Debug Room", ROMX
 
 if DEF(_DEBUG)
 INCLUDE "engine/debug/debug_room.asm"
+INCLUDE "engine/debug/test_loadout.asm"
 endc
 
 
